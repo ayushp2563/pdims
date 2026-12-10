@@ -1,224 +1,89 @@
+# One Tap Link (PDIMS)
 
-# Personal Digital Identity Management System (PDIMS)
+Link-management app built with React, Vite, and TypeScript. It uses Supabase for PostgreSQL, Auth, and storage, with per-user storage access policies on the avatar and link-photo buckets. Deployed on Vercel with Vercel Analytics.
 
-A comprehensive web application for managing and showcasing your digital identity. Built with modern technologies including React, TypeScript, Supabase, and Tailwind CSS.
+Ayush Prajapati · [prajapatiayush.in](https://prajapatiayush.in) · [github.com/ayushp2563](https://github.com/ayushp2563)
 
-## 🌟 Features
+Live site: [https://pdims.vercel.app/](https://pdims.vercel.app/)
 
-### Core Functionality
-- **Secure Authentication** - Complete user registration and authentication system
-- **Profile Management** - Customizable user profiles with avatar, bio, and personal information
-- **Link Management** - Add, organize, and manage your important links
-- **Visual Customization** - Multiple themes, layouts, and appearance options
-- **Real-time Updates** - Instant synchronization across all your devices
+## Features
 
-### Advanced Features
-- **Multiple Layout Types** - Choose from Links, Bento, or Mixed layouts
-- **Theme System** - Dark/light mode with multiple color schemes
-- **Custom Animations** - Smooth transitions and engaging animations
-- **Responsive Design** - Optimized for desktop, tablet, and mobile devices
-- **SEO Optimized** - Meta tags and social sharing optimization
+Checked against the code in this repo:
 
-### Professional Tools
-- **Custom Favicon** - Upload your own favicon for branding
-- **Link Analytics** - Track engagement with your shared links
-- **Export Options** - Share your profile with custom URLs
-- **Privacy Controls** - Granular control over what information is public
+- **Email and password auth** through Supabase Auth: sign up, sign in, password reset, and email change (`src/pages/Auth.tsx`, `src/pages/SettingsPage.tsx`). There is no OAuth provider.
+- **Profiles** with username, full name, bio, avatar, and a custom browser title (`profiles` table, `src/components/ProfileForm.tsx`).
+- **Links** with a title, URL, icon, display mode (icon, title, or both), and an optional photo. You can add, edit, and delete links (`src/components/LinkEditor.tsx`). There is no drag-and-drop reorder.
+- **Public profile** at `/:username`, with a dashboard control that copies that URL (`src/pages/UserProfile.tsx`, `src/pages/Index.tsx`).
+- **Appearance**: four themes (Elegant, Nature, Ocean, Sunset), dark mode, a background image, a font style, and three layouts (links, bento, mixed). The public profile applies these (`src/pages/ProfileAppearance.tsx`, `src/pages/UserProfile.tsx`).
+- **Custom favicon** upload. The public profile sets it as the browser icon (`src/components/FaviconUploader.tsx`, `src/hooks/usePageMetadata.tsx`).
+- **Vercel Analytics** for page views (`@vercel/analytics/react` in `src/App.tsx`). The app does not record clicks on individual links.
+- **Site metadata**: `index.html` has a description plus static Open Graph and Twitter Card tags for the app. `usePageMetadata` updates the document title and favicon in the browser, including on a public profile. It does not rewrite the Open Graph or Twitter tags per profile.
+- **Installable PWA**: web app manifest, a service worker registered from `index.html`, and an install prompt (`src/components/PWAInstallPrompt.tsx`).
 
-## 🚀 Quick Start
+Not in the code, so not listed as features: per-link analytics, a profile or data export, and privacy controls that hide individual profile fields. The appearance screen saves an animation choice and a text-shadow flag, but the public profile does not read the saved animation and applies text shadow when a background image is set.
+
+## Quick start
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- npm or yarn package manager
-- Supabase account (for backend services)
+
+- Node.js 18 or newer (Vite 5)
+- npm
 
 ### Installation
 
-1. **Clone the repository**
-   ```bash
-   git clone <YOUR_GIT_URL>
-   cd <YOUR_PROJECT_NAME>
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Environment Setup**
-   - Create a Supabase project at [supabase.com](https://supabase.com)
-   - Copy your project URL and anon key
-   - Configure environment variables (see Configuration section)
-
-4. **Start development server**
-   ```bash
-   npm run dev
-   ```
-
-5. **Open your browser**
-   Navigate to `http://localhost:8080` to see your application running.
-
-## ⚙️ Configuration
-
-The application uses Supabase for backend services. Make sure to set up your Supabase project with the following tables:
-
-### Database Schema
-- `profiles` - User profile information
-- `profile_settings` - User preferences and customization options
-
-### Required Environment Variables
-Configure these in your Supabase dashboard or local environment:
-- Supabase project URL
-- Supabase anon key
-- Authentication providers (if using OAuth)
-
-## 🛠️ Tech Stack
-
-### Frontend
-- **React 18** - Modern React with hooks and functional components
-- **TypeScript** - Type-safe development
-- **Vite** - Fast build tool and development server
-- **Tailwind CSS** - Utility-first CSS framework
-- **Shadcn/ui** - High-quality UI components
-- **Framer Motion** - Smooth animations and transitions
-
-### Backend & Services
-- **Supabase** - Backend-as-a-Service (Database, Auth, Storage)
-- **TanStack Query** - Data fetching and state management
-- **React Router** - Client-side routing
-
-### Development Tools
-- **Vitest** - Unit and integration testing
-- **Testing Library** - Component testing utilities
-- **ESLint** - Code linting and formatting
-
-## 📱 Usage Guide
-
-### Getting Started
-1. **Sign Up** - Create your account using email or OAuth providers
-2. **Complete Profile** - Add your basic information, avatar, and bio
-3. **Add Links** - Start adding your important links with custom icons
-4. **Customize Appearance** - Choose themes, layouts, and animations
-5. **Share Your Profile** - Use your custom URL to share your digital identity
-
-### Profile Customization
-- **Themes**: Choose from multiple color schemes and styles
-- **Layouts**: Select from Links, Bento, or Mixed layout options
-- **Animations**: Add smooth transitions and hover effects
-- **Typography**: Customize fonts and text styling
-
-### Link Management
-- **Add Links**: Include title, URL, description, and custom icons
-- **Organize**: Drag and drop to reorder your links
-- **Customize**: Add photos, change colors, and style individual links
-- **Analytics**: Track clicks and engagement (coming soon)
-
-## 🧪 Testing
-
-The project includes comprehensive testing coverage:
-
-### Run Tests
 ```bash
-# Run all tests
-npm run test
-
-# Run tests in watch mode
-npm run test:watch
-
-# Generate coverage report
-npm run test:coverage
+git clone https://github.com/ayushp2563/pdims.git
+cd pdims
+npm install
+npm run dev
 ```
 
-### Test Types
-- **Unit Tests** - Individual component and function testing
-- **Integration Tests** - Feature workflow testing
-- **System Tests** - End-to-end user journey testing
+Open `http://localhost:8080`.
 
-### Test Structure
+The Supabase URL and anon key are set in `src/integrations/supabase/client.ts`. This app does not read them from environment variables.
+
+## Data
+
+Supabase tables (see `src/integrations/supabase/types.ts`):
+
+- `profiles` — username, full name, bio, avatar URL, custom title
+- `profile_settings` — theme, dark mode, background, font, layout, links (JSON), favicon URL
+
+Storage policies in `supabase/migrations/` cover the `avatars` and `link-photos` buckets: public read, and upload, update, and delete limited to the signed-in user's folder. The favicon uploader uses a `favicons` bucket; a policy for that bucket is not in these migrations.
+
+## Tech stack
+
+- React 18, TypeScript, Vite, React Router
+- Tailwind CSS and shadcn/ui
+- Framer Motion for page transitions
+- TanStack Query
+- Supabase (PostgreSQL, Auth, Storage)
+- Vercel Analytics
+- Vitest and Testing Library
+
+## Scripts
+
+```bash
+npm run dev        # dev server on port 8080
+npm run build      # production build
+npm run preview    # preview the build
+npm run lint       # ESLint
+npm test           # Vitest
+npm run test:ui    # Vitest UI
 ```
-src/_tests_/
-├── unit/           # Unit tests for components
-├── integration/    # Integration tests for features
-├── system/         # System-wide workflow tests
-└── setup.ts        # Test configuration and mocks
-```
 
-## 🔧 Development
+Tests live under `src/_tests_/` (component tests, plus `integration/` and `system/` suites). They mock Supabase. They are not a browser end-to-end run against a live backend.
 
-### Project Structure
+## Project structure
+
 ```
 src/
-├── components/     # Reusable UI components
-├── pages/         # Route components
-├── hooks/         # Custom React hooks
-├── lib/           # Utility functions
-├── integrations/  # External service integrations
-└── _tests_/       # Test files
+├── components/     # UI, including link editor, uploads, and layouts
+├── pages/          # Routes (landing, auth, dashboard, profile, settings)
+├── hooks/
+├── integrations/supabase/
+├── _tests_/
+supabase/migrations/
 ```
 
-### Code Quality
-- **TypeScript** - Strict type checking enabled
-- **ESLint** - Consistent code style and best practices
-- **Prettier** - Automatic code formatting
-- **Husky** - Pre-commit hooks for quality assurance
-
-### Contributing Guidelines
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes following the coding standards
-4. Add tests for new functionality
-5. Commit your changes (`git commit -m 'Add amazing feature'`)
-6. Push to your branch (`git push origin feature/amazing-feature`)
-7. Open a Pull Request
-
-## 📝 API Documentation
-
-### Supabase Integration
-The application uses Supabase for:
-- **Authentication** - User registration, login, and session management
-- **Database** - Profile and settings storage
-- **Storage** - File uploads (avatars, favicons, link images)
-
-### Key API Endpoints
-- User authentication and management
-- Profile CRUD operations
-- Settings and preferences
-- File upload and management
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-**Build Errors**
-- Ensure all dependencies are installed: `npm install`
-- Check Node.js version compatibility (v18+)
-- Clear cache: `npm run build --force`
-
-**Authentication Issues**
-- Verify Supabase configuration
-- Check environment variables
-- Ensure auth providers are properly configured
-
-**Styling Issues**
-- Tailwind CSS classes not working: Check build process
-- Custom themes not applying: Verify theme configuration
-- Responsive design issues: Test on different screen sizes
-
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🙏 Acknowledgments
-
-- [Supabase](https://supabase.com) - Backend infrastructure
-- [Shadcn/ui](https://ui.shadcn.com/) - Beautiful UI components
-- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
-
-## 🔗 Links
-
-- **Live Demo**: [View Demo Profile](https://pdims.vercel.app/)
-
-
----
-
+`vercel.json` rewrites every path to `index.html` so client-side routes work on Vercel.
